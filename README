@@ -1,0 +1,53 @@
+# 💕 Love You - Interactive Love Website
+
+A cute and interactive love website created using **HTML, CSS, and JavaScript**.
+
+The website is designed as a fun surprise experience with photos, questions, animations, and an XO game.
+
+---
+
+## ✨ Features
+
+- 📸 Upload exactly 7 photos
+- 🖼️ Preview uploaded photos
+- ❤️ Display photos one by one
+- 💬 Show a romantic question with each photo
+- ⌨️ Press `Enter` to go to the next photo on PC
+- 📱 `Next ❤️` button for mobile devices
+- 🎮 XO Game
+- 🤖 Play XO against AI
+- 💕 Romantic question after the game
+- 🎞️ GIF animation
+- 🖼️ Display all 7 photos together on the final page
+- ❤️ Floating heart animations
+- 📱 Responsive design for PC and mobile
+
+---
+
+## 🛠️ Technologies
+
+This project uses:
+
+- HTML5
+- CSS3
+- JavaScript
+- Git & GitHub
+- GitHub Pages
+
+No backend or database is required.
+
+---
+
+## 📂 Project Structure
+
+```text
+love-you/
+│
+├── index.html
+├── style.css
+├── script.js
+│
+├── gif/
+│   └── love.gif
+│
+└── README.md
