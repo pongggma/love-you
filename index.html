@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>For You ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- Floating hearts -->
+    <div class="hearts"></div>
+
+
+    <!-- =========================
+         UPLOAD PAGE
+    ========================== -->
+
+    <section
+        id="uploadPage"
+        class="page active"
+    >
+
+        <div class="upload-box">
+
+            <div class="big-icon">
+                📸
+            </div>
+
+            <h1>
+                ແມ່ນເຈົ້າບໍ? ❤️
+            </h1>
+
+            <p>
+                ເລືອກຮູບຂອງເຈົ້າ 7 ຮູບ
+            </p>
+
+
+            <label
+                for="imageInput"
+                class="upload-button"
+            >
+                📷 Choose 7 Photos
+            </label>
+
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+
+            <p id="fileStatus">
+                ຍັງບໍ່ໄດ້ເລືອກຮູບ
+            </p>
+
+
+            <div
+                id="previewContainer"
+                class="preview-container"
+            ></div>
+
+
+            <button
+                id="startButton"
+                disabled
+            >
+                Start ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PHOTO PAGE
+    ========================== -->
+
+    <section
+        id="photoPage"
+        class="page"
+    >
+
+        <div class="content">
+
+            <div class="counter">
+
+                <span id="currentNumber">
+                    1
+                </span>
+
+                / 7
+
+            </div>
+
+
+            <div class="photo-container">
+
+                <img
+                    id="photo"
+                    src=""
+                    alt="Uploaded photo"
+                >
+
+            </div>
+
+
+            <div class="question-box">
+
+                <p id="question"></p>
+
+            </div>
+
+
+            <div class="enter-text">
+
+                <span class="desktop-hint">
+                    Press ENTER ↵
+                </span>
+
+
+                <button
+                    id="nextButton"
+                >
+                    Next ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         XO PAGE
+    ========================== -->
+
+    <section
+        id="gamePage"
+        class="page"
+    >
+
+        <div class="game-box">
+
+            <div class="game-heart">
+                🎮
+            </div>
+
+            <h1>
+                ເກມສຸດທ້າຍ 😈
+            </h1>
+
+            <p>
+                ລອງຊະນະ ອ້າຍ ໃຫ້ໄດ້!
+            </p>
+
+            <div class="game-status">
+                ເຈົ້າ = O &nbsp;&nbsp; AI = X
+            </div>
+
+
+            <div
+                id="board"
+                class="board"
+            >
+
+                <button data-cell="0"></button>
+                <button data-cell="1"></button>
+                <button data-cell="2"></button>
+
+                <button data-cell="3"></button>
+                <button data-cell="4"></button>
+                <button data-cell="5"></button>
+
+                <button data-cell="6"></button>
+                <button data-cell="7"></button>
+                <button data-cell="8"></button>
+
+            </div>
+
+
+            <p
+                id="gameStatus"
+                class="game-message"
+            >
+                ເລືອກຊ່ອງຂອງນ້ອງ ❤️
+            </p>
+
+
+            <button
+                id="restartGame"
+                class="restart-button"
+            >
+                🔄 Play Again
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         LOVE QUESTION
+    ========================== -->
+
+    <section
+        id="lovePage"
+        class="page"
+    >
+
+        <div class="love-box">
+
+            <div class="big-heart">
+                ❤️
+            </div>
+
+            <h1>
+                ອ້າວ... ອ້າຍ ຊະນະແລ້ວ 😈
+            </h1>
+
+            <p>
+                ງັ້ນມາຕອບຄຳຖາມສຸດທ້າຍ...
+            </p>
+
+
+            <h2>
+                ເປັນອ້າຍນ້ອງ ກັນເນາະ ແບບ forever? 🥰
+            </h2>
+
+
+            <div class="love-buttons">
+
+                <button
+                    id="yesButton"
+                    class="yes-button"
+                >
+                    YES ❤️
+                </button>
+
+
+                <button
+                    id="noButton"
+                    class="no-button"
+                >
+                    NO 😳
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FINAL PAGE
+    ========================== -->
+
+    <section
+        id="finalPage"
+        class="page"
+    >
+
+        <div class="final-box">
+
+            <div class="big-heart">
+                ❤️
+            </div>
+
+
+            <h1>
+              ຮອດນີ້ແລ້ວ...last page ລະຄ້ານເຮັດຕໍ່
+            </h1>
+
+
+            <!-- GIF -->
+
+            <div class="final-gif">
+
+                <img
+                    src="https://media2.giphy.com/media/v1.Y2lkPTkwOWYyMGI3dDdyd2sxNmpkMHdhcWdmcm14bXZxNzV0aWZmZnJ0NTVpZTlucWczaSZlcD12MV9naWZzJmN0PWc/c4ijLLteGHcas/100w.gif"
+                    alt="Love animation"
+                >
+
+            </div>
+
+
+            <!-- 7 PHOTOS -->
+
+            <div
+                id="finalGallery"
+                class="final-gallery"
+            ></div>
+
+
+            <p class="final-message">
+
+                ມີບາງຢ່າງທີ່ອ້າຍ
+                ຢາກບອກ...
+
+            </p>
+
+
+            <h2>
+
+                ນ້ອງນ່າຮັກdddddddd ❤️
+
+            </h2>
+
+
+            <p class="love-text">
+
+                ອ້າຍບໍ່ຮູ້ວ່າ
+                ນ້ອງຈະຄິດຄືກັນບໍ...
+
+                <br><br>
+
+                ແຕ່ອ້າຍຢາກຮູ້ຈັກນ້ອງ
+                ໃຫ້ຫຼາຍກວ່ານີ້
+
+                <br><br>
+
+                <strong>
+
+                    ໃຫ້ອ້າຍເປັນອ້າຍ
+                    ຄົນພິເສດ
+                    ຂອງນ້ອງໄດ້ບໍ?
+                    ອ້າຍນ້ອງ  forever ngai 💕🤣😊
+
+                </strong>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html

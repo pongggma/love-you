@@ -1,0 +1,1127 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+
+    width: 100%;
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        "Noto Sans Lao",
+        sans-serif;
+
+    color: #5c2035;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #fff0f5,
+            #ffc8d8,
+            #ff9fbd
+        );
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+
+.hearts {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+.heart {
+
+    position: absolute;
+
+    bottom: -50px;
+
+    pointer-events: none;
+
+    animation:
+        floatHeart linear forwards;
+}
+
+
+@keyframes floatHeart {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+
+    }
+
+    20% {
+        opacity: 0.7;
+    }
+
+    100% {
+
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+
+.page {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    padding:
+        20px
+        15px
+        60px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    z-index: 1;
+}
+
+
+.page.active {
+    display: flex;
+}
+
+
+
+.upload-box {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: min(95%, 700px);
+
+    margin: auto;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255, 255, 255, 0.92);
+
+    box-shadow:
+        0 20px 60px
+        rgba(120, 20, 60, 0.2);
+}
+
+
+.big-icon {
+
+    font-size: 70px;
+
+    margin-bottom: 10px;
+}
+
+
+.upload-box h1 {
+
+    font-size: 28px;
+
+    line-height: 1.5;
+
+    margin-bottom: 12px;
+}
+
+
+.upload-box > p {
+
+    font-size: 17px;
+
+    margin-bottom: 20px;
+}
+
+
+
+#imageInput {
+    display: none;
+}
+
+
+.upload-button {
+
+    display: inline-block;
+
+    padding:
+        14px
+        30px;
+
+    border-radius: 50px;
+
+    background:
+        #ff4f81;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    touch-action: manipulation;
+}
+
+
+.upload-button:active {
+
+    transform: scale(0.95);
+
+}
+
+
+#fileStatus {
+
+    margin-top: 20px;
+
+    font-weight: bold;
+
+    line-height: 1.5;
+}
+
+
+.preview-container {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.preview-item {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    background: #ffd1df;
+}
+
+
+.preview-item img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.photo-number {
+
+    position: absolute;
+
+    top: 5px;
+    left: 5px;
+
+    padding:
+        4px
+        8px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(0, 0, 0, 0.6);
+
+    color: white;
+
+    font-size: 12px;
+}
+
+
+
+#startButton {
+
+    margin-top: 25px;
+
+    padding:
+        14px
+        40px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        #ff4f81;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+
+#startButton:disabled {
+
+    background: #aaa;
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+
+.content {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: min(95%, 700px);
+
+    margin: auto;
+
+    text-align: center;
+
+    padding-bottom: 30px;
+}
+
+
+.counter {
+
+    margin-bottom: 15px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+
+.photo-container {
+
+    width: min(90vw, 500px);
+
+    height: min(58vh, 550px);
+
+    margin: auto;
+
+    padding: 8px;
+
+    border-radius: 25px;
+
+    background: white;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 50px
+        rgba(90, 20, 50, 0.25);
+}
+
+
+.photo-container img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+
+    display: block;
+
+    transition:
+        opacity 0.4s ease;
+}
+
+
+
+.question-box {
+
+    width: min(94%, 600px);
+
+    margin:
+        20px auto
+        12px;
+
+    padding: 18px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,0.9);
+
+    box-shadow:
+        0 8px 25px
+        rgba(100, 20, 50, 0.1);
+}
+
+
+.question-box p {
+
+    font-size: 19px;
+
+    line-height: 1.7;
+}
+
+
+
+.next-area {
+
+    width: 100%;
+
+    text-align: center;
+
+    padding-bottom: 30px;
+}
+
+
+.desktop-hint {
+
+    font-size: 14px;
+
+    opacity: 0.7;
+}
+
+
+#nextButton {
+
+    display: none;
+
+    position: relative;
+
+    z-index: 100;
+
+    margin:
+        10px auto 0;
+
+    min-width: 180px;
+
+    padding:
+        14px
+        40px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        #ff4f81;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    box-shadow:
+        0 8px 20px
+        rgba(255,79,129,0.3);
+}
+
+
+#nextButton:active {
+
+    transform: scale(0.94);
+
+}
+
+
+.game-box {
+
+    position: relative;
+
+    z-index: 50;
+
+    width: min(95%, 500px);
+
+    margin:
+        20px auto
+        50px;
+
+    padding:
+        30px
+        20px
+        40px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.96);
+
+    box-shadow:
+        0 20px 60px
+        rgba(120,20,60,0.25);
+}
+
+
+.game-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+
+.game-box h1 {
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+
+.game-description {
+
+    font-size: 16px;
+
+    margin-bottom: 15px;
+}
+
+
+.game-status {
+
+    margin:
+        15px 0
+        20px;
+
+    font-weight: bold;
+}
+
+
+
+.board {
+
+    position: relative;
+
+    z-index: 100;
+
+    width:
+        min(88vw, 330px);
+
+    aspect-ratio: 1 / 1;
+
+    margin:
+        20px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+
+    touch-action: manipulation;
+}
+
+
+.board button {
+
+    position: relative;
+
+    z-index: 101;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background:
+        #ffc0d2;
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    color:
+        #e83367;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    user-select: none;
+
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+
+.board button:active {
+
+    transform:
+        scale(0.94);
+
+    background:
+        #ff9fbd;
+}
+
+.game-message {
+
+    margin-top: 18px;
+
+    min-height: 25px;
+
+    font-size: 17px;
+
+    line-height: 1.5;
+}
+
+.restart-button {
+
+    margin-top: 20px;
+
+    padding:
+        11px
+        25px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        #eeeeee;
+
+    color:
+        #555;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+
+.love-box {
+
+    position: relative;
+
+    z-index: 20;
+
+    width:
+        min(95%, 550px);
+
+    margin: auto;
+
+    padding:
+        40px
+        25px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.96);
+
+    box-shadow:
+        0 20px 60px
+        rgba(120,20,60,0.25);
+}
+
+
+.big-heart {
+
+    font-size: 80px;
+
+    animation:
+        heartbeat 1.3s infinite;
+}
+
+
+@keyframes heartbeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.15);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+.love-box h1 {
+
+    margin-top: 15px;
+
+    font-size: 27px;
+
+    line-height: 1.5;
+}
+
+
+.love-box p {
+
+    margin-top: 15px;
+
+    line-height: 1.7;
+}
+
+
+.love-box h2 {
+
+    margin-top: 20px;
+
+    color:
+        #e83367;
+
+    line-height: 1.6;
+}
+
+
+.love-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+.yes-button,
+.no-button {
+
+    min-width: 140px;
+
+    padding:
+        13px
+        25px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+
+.yes-button {
+
+    background:
+        #ff4f81;
+
+    color: white;
+}
+
+
+.no-button {
+
+    background:
+        #eeeeee;
+
+    color:
+        #555;
+}
+
+
+.final-box {
+
+    position: relative;
+
+    z-index: 20;
+
+    width:
+        min(95%, 650px);
+
+    margin:
+        20px auto
+        50px;
+
+    padding:
+        30px
+        20px
+        50px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.96);
+
+    box-shadow:
+        0 20px 60px
+        rgba(120,20,60,0.25);
+}
+
+
+.final-box h1 {
+
+    line-height: 1.5;
+}
+
+
+.final-gif {
+
+    width:
+        min(90%, 280px);
+
+    margin:
+        20px auto;
+}
+
+
+.final-gif img {
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    border-radius: 20px;
+}
+
+
+.final-box > h2 {
+
+    margin-top: 20px;
+
+    color:
+        #e83367;
+}
+
+
+.final-gallery {
+
+    width: 100%;
+
+    margin:
+        25px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+
+.final-photo {
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    display: block;
+
+    border-radius: 15px;
+}
+
+
+.final-message {
+
+    margin-top: 20px;
+
+    font-size: 20px;
+
+    line-height: 1.7;
+}
+
+
+.love-text {
+
+    margin-top: 20px;
+
+    font-size: 18px;
+
+    line-height: 2;
+}
+
+
+
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            15px
+            10px
+            50px;
+    }
+
+
+    .upload-box {
+
+        width: 96%;
+
+        padding:
+            25px
+            15px
+            35px;
+    }
+
+
+    .upload-box h1 {
+
+        font-size: 23px;
+    }
+
+
+    .preview-container {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 7px;
+    }
+
+
+    .desktop-hint {
+
+        display: none;
+    }
+
+
+    #nextButton {
+
+        display: block;
+    }
+
+
+    .content {
+
+        width: 100%;
+
+        padding-bottom: 30px;
+    }
+
+
+    .photo-container {
+
+        width: 92vw;
+
+        height: auto;
+
+        max-height: 55vh;
+
+        aspect-ratio: 4 / 5;
+    }
+
+
+    .question-box {
+
+        width: 95%;
+
+        padding: 15px;
+
+        margin-top: 15px;
+    }
+
+
+    .question-box p {
+
+        font-size: 17px;
+
+        line-height: 1.6;
+    }
+
+
+    .game-box {
+
+        width: 96%;
+
+        margin:
+            15px auto
+            50px;
+
+        padding:
+            25px
+            12px
+            35px;
+    }
+
+
+    .game-box h1 {
+
+        font-size: 25px;
+    }
+
+
+    .board {
+
+        width:
+            min(88vw, 330px);
+
+        gap: 7px;
+    }
+
+
+    .board button {
+
+        font-size: 35px;
+
+        border-radius: 12px;
+    }
+
+
+    .love-box {
+
+        width: 96%;
+
+        padding:
+            35px
+            15px
+            40px;
+    }
+
+
+    .love-buttons {
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+
+    .yes-button,
+    .no-button {
+
+        width: 180px;
+    }
+
+
+    .final-box {
+
+        width: 96%;
+
+        padding:
+            25px
+            12px
+            45px;
+    }
+
+
+    .final-gallery {
+
+        gap: 5px;
+    }
+
+
+    .final-photo {
+
+        border-radius: 10px;
+    }
+
+
+    .love-text {
+
+        font-size: 16px;
+    }
+
+}
